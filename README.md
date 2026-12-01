@@ -98,8 +98,11 @@ au choix dans la barre latérale :
   ([Projet 09](https://github.com/valentinratigniet-byte/projet-09-dashboard-powerbi),
   [Projet 13](https://github.com/valentinratigniet-byte/projet-13-entrepot-central-bigquery)) et 5 workflows n8n
   réels du même projet partagé, et 2 flows Prefect réels du portfolio lui-même
-  (Projets 04 et 10) — 80 nœuds au total, un système par carte dans la vue
-  Systèmes.
+  (Projets 04 et 10). S'y sont ajoutés l'entrepôt du
+  [Projet 19](https://github.com/valentinratigniet-byte/projet-19-plateforme-entreprise) (38 tables et vues, scan
+  additif via tunnel SSH) et le modèle Power BI Eco2mix du
+  [Projet 18](https://github.com/valentinratigniet-byte/projet-18-monitoring-energie-rte) (rafraîchi chaque jour) :
+  137 nœuds au total, un système par carte dans la vue Systèmes.
 
 ```mermaid
 flowchart LR
@@ -253,7 +256,7 @@ qui peut agir — pas si l'action est sûre.
 | Relations inférées | 4 | convention de nommage `xxx_id` → table `xxx`, sur les 5 tables `raw` (1 système) |
 | Mesures DAX (Power BI, Projets 09 + 13) | 34 | extraites de 2 modèles réels via MCP `powerbi-modeling` — 17 mesures dupliquées entre les deux modèles sous le même nom, dont **1 diverge réellement** (`CA moyenne 3M`, formule différente, signalée "fail") et 16 sont cohérentes |
 | Workflows n8n (pipeline) | 5 | lus depuis `data-platform-controle-gestion/n8n/workflows/*.json`, aucune connexion live |
-| Nœuds réels au total (jeu "Projet réel", fusionné) | 80 | dbt_ecommerce + bv-postgres-dbtdev + bv-mysql-crm + Power BI Projets 09+13 (34 mesures) + n8n (5 pipelines) + Prefect (2 flows) |
+| Nœuds réels au total (jeu "Projet réel", fusionné) | 137 | dbt_ecommerce + bv-postgres-dbtdev + bv-mysql-crm + Power BI Projets 09+13 (34 mesures) + n8n + Prefect (2 flows) + entrepôt Projet 19 (38) + Power BI Projet 18 (11) |
 
 ## 🗂️ Contenu
 
