@@ -26,6 +26,38 @@
 
 🗺️ **[Schéma du dépôt (GitDiagram)](https://gitdiagram.com/valentinratigniet-byte/projet-14-filiation)** : vue d'ensemble générée automatiquement à partir du code.
 
+## 🧭 Méthodologie : la démarche, étape par étape
+
+**1. Partir du lecteur qui ne lit pas de DAG.** Le lignage existe déjà pour l'équipe data (dbt docs, Projet 11). La
+question ici est celle d'un contrôleur de gestion ou d'un manager : « d'où vient ce chiffre ? ». D'où le parcours :
+cliquer un indicateur, voir sa formule, remonter niveau par niveau jusqu'à la source.
+
+**2. Ne rien inventer sur le jeu réel.** Un jeu de démonstration (fictif, 7 domaines) montre le concept ; le jeu
+« Projet réel » vient uniquement d'une lecture des systèmes : le `target/` compilé de dbt, l'introspection des bases,
+les mesures DAX exportées des modèles Power BI, les workflows n8n versionnés et l'historique Prefect. Les deux jeux
+sont séparés dans l'interface.
+
+**3. Descendre jusqu'à la colonne, avec un vrai parseur.** Le lignage colonne par colonne est calculé par sqlglot sur
+le SQL compilé, y compris à travers les CTE et les jointures, plutôt que par recherche de texte, qui se tromperait sur
+les alias.
+
+**4. Lire sans jamais écrire, et fusionner sans écraser.** L'outil est en lecture seule sur toutes les sources, avec
+un lien vers l'objet d'origine. Ajouter un système se fait par fusion (`scan_database.py --merge`) : un nouveau scan
+ne peut pas effacer ce qu'un autre a apporté.
+
+**5. Faire remonter les incohérences, pas seulement les liens.** En comparant les deux modèles Power BI, l'outil
+trouve 17 mesures du même nom ; 16 ont la même formule, 1 diverge réellement (`CA moyenne 3M`) et elle est signalée.
+Les relations entre tables sans clé étrangère déclarée sont déduites de la convention `xxx_id` → `xxx`, et
+présentées comme déduites.
+
+**6. Rester une page sans serveur.** Un seul `index.html` sans dépendance, régénéré par script après chaque
+`dbt run`. Rien à installer pour le lire, rien à exposer sur Internet.
+
+**Ce que j'ai écarté et pourquoi :** un backend connecté en direct (synchronisation permanente, mais une base à
+exposer et un serveur à maintenir), la saisie manuelle du lignage (elle se périme dès le premier changement), un outil
+du marché (pensés pour les équipes data, pas pour un lecteur métier). Les limites sont détaillées
+[plus bas](#️-limites-assumées).
+
 ## 🔁 Reprise rapide (après une pause)
 
 1. **Base Postgres du Projet 10** (nécessaire pour le jeu "Projet réel" et
